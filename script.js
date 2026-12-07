@@ -1,7 +1,28 @@
 //You can edit ALL of the code here
+
+const state = { allEpisodes: getAllEpisodes(), searchTerm: "" };
+
 function setup() {
-  const allEpisodes = getAllEpisodes();
-  makePageForEpisodes(allEpisodes);
+  makePageForEpisodes(state.allEpisodes);
+  const searchElement = document.getElementById("search-input");
+  searchElement.addEventListener("input", getFilteredEpisodes);
+  if (!searchElement) return;
+
+  searchElement.addEventListener("input", handleSearchInput);
+}
+
+function handleSearchInput(event) {
+  state.searchTerm = event.target.value;
+  const filteredEpisodes = getFilteredEpisodes();
+  makePageForEpisodes(filteredEpisodes);
+  updateSearchCount(filteredEpisodes.length, state.allEpisodes.length);
+}
+
+function updateSearchCount(shownCount, totalCount) {
+  const countElement = document.getElementById("search-count");
+  if (!countElement) return;
+
+  countElement.textContent = `Showing ${shownCount} / ${totalCount} episodes`;
 }
 
 function makePageForEpisodes(episodeList) {
@@ -49,6 +70,21 @@ function makePageForEpisodes(episodeList) {
     'Data originally from <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVMaze.com</a>';
 
   rootElem.append(episodeContainer, attribution);
+}
+
+function getFilteredEpisodes() {
+  const term = state.searchTerm.toLowerCase().trim();
+
+  if (term === "") {
+    return state.allEpisodes;
+  }
+
+  return state.allEpisodes.filter((episode) => {
+    const nameMatch = episode.name.toLowerCase().includes(term);
+    const summaryMatch = (episode.summary ?? "").toLowerCase().includes(term);
+
+    return nameMatch || summaryMatch;
+  });
 }
 
 window.onload = setup;
