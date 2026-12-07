@@ -2,7 +2,7 @@
 
 const state = { allEpisodes: getAllEpisodes(), searchTerm: "" };
 
-function setup() {
+function executeFunctions() {
   makePageForEpisodes(state.allEpisodes);
   const searchElement = document.getElementById("search-input");
   searchElement.addEventListener("input", getFilteredEpisodes);
@@ -87,4 +87,4 @@ function getFilteredEpisodes() {
   });
 }
 
-window.onload = setup;
+window.onload = executeFunctions;
