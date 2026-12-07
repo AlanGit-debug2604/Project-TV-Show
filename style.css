@@ -55,3 +55,37 @@ body {
   padding: 0 2rem 2rem;
   text-align: center;
 }
+
+section {
+  padding: 0.5em;
+  max-width: 100%;
+  margin-inline: auto;
+  background-color: #1095ed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#search-input {
+  width: 50%;
+  height: 2em;
+  font: 12px sans-serif;
+
+  margin-inline: auto;
+}
+
+input {
+  padding: 0.5em 0.75em
+}
+
+#search-count {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font: 12px sans-serif;
+  color: #f0f9ff;
+  font-weight: bold;
+}
