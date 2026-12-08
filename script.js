@@ -1,14 +1,39 @@
 //You can edit ALL of the code here
 
-const state = { allEpisodes: getAllEpisodes(), searchTerm: "" };
+const state = {
+  allEpisodes: getAllEpisodes(),
+  searchTerm: "",
+  selectedEpisodeId: "all",
+};
 
 function executeFunctions() {
   makePageForEpisodes(state.allEpisodes);
-  const searchElement = document.getElementById("search-input");
-  searchElement.addEventListener("input", getFilteredEpisodes);
-  if (!searchElement) return;
+  updateSearchCount(state.allEpisodes.length, state.allEpisodes.length);
 
-  searchElement.addEventListener("input", handleSearchInput);
+  const searchElement = document.getElementById("search-input");
+  const selectElement = document.getElementById("episode-select");
+
+  if (searchElement) {
+    searchElement.addEventListener("input", handleSearchInput);
+  }
+
+  if (selectElement) {
+    populateEpisodeSelect(selectElement, state.allEpisodes);
+    selectElement.addEventListener("change", episodeSelect);
+  }
+}
+
+function populateEpisodeSelect(selectElement, episodes) {
+  for (const episode of episodes) {
+    const episodeCode =
+      `S${String(episode.season).padStart(2, "0")}` +
+      `E${String(episode.number).padStart(2, "0")}`;
+
+    const option = document.createElement("option");
+    option.value = String(episode.id);
+    option.textContent = `${episodeCode} - ${episode.name}`;
+    selectElement.append(option);
+  }
 }
 
 function handleSearchInput(event) {
@@ -42,7 +67,7 @@ function makePageForEpisodes(episodeList) {
 
     const title = document.createElement("h2");
     title.className = "episode-title";
-    title.textContent = `${episode.name} — ${episodeCode}`;
+    title.textContent = `${episode.name} - ${episodeCode}`;
 
     const image = document.createElement("img");
     image.className = "episode-image";
@@ -85,6 +110,26 @@ function getFilteredEpisodes() {
 
     return nameMatch || summaryMatch;
   });
+}
+
+function episodeSelect(event) {
+  state.selectedEpisodeId = event.target.value;
+
+  const episodesToShow =
+    state.selectedEpisodeId === "all"
+      ? state.allEpisodes
+      : state.allEpisodes.filter(
+          (episode) => String(episode.id) === state.selectedEpisodeId,
+        );
+
+  makePageForEpisodes(episodesToShow);
+  updateSearchCount(episodesToShow.length, state.allEpisodes.length);
+}
+
+function handleSearchInput(event) {
+  state.searchTerm = event.target.value;
+  const filteredEpisodes = getFilteredEpisodes();
+  makePageForEpisodes(filteredEpisodes);
 }
 
 window.onload = executeFunctions;
