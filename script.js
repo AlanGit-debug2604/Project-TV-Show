@@ -23,11 +23,15 @@ function executeFunctions() {
   }
 }
 
+function formatEpisodeCode(season, number) {
+  return `S${String(season).padStart(2, "0")}` +
+      `E${String(number).padStart(2, "0")}`
+}
+
 function populateEpisodeSelect(selectElement, episodes) {
   for (const episode of episodes) {
-    const episodeCode =
-      `S${String(episode.season).padStart(2, "0")}` +
-      `E${String(episode.number).padStart(2, "0")}`;
+
+    const episodeCode = formatEpisodeCode(episode.season, episode.number);
 
     const option = document.createElement("option");
     option.value = String(episode.id);
@@ -58,9 +62,7 @@ function makePageForEpisodes(episodeList) {
   episodeContainer.className = "episodes";
 
   for (const episode of episodeList) {
-    const episodeCode =
-      `S${String(episode.season).padStart(2, "0")}` +
-      `E${String(episode.number).padStart(2, "0")}`;
+   const episodeCode = formatEpisodeCode(episode.season, episode.number);
 
     const card = document.createElement("article");
     card.className = "episode-card";
