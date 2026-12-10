@@ -1,3 +1,91 @@
-#root {
-  color: red;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+.episodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.episode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
+}
+
+.episode-title {
+  min-height: 3rem;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.episode-image {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.episode-summary p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.episode-link {
+  margin-top: auto;
+  color: #0757a3;
+}
+
+.attribution {
+  padding: 0 2rem 2rem;
+  text-align: center;
+}
+
+section {
+  padding: 0.5em;
+  max-width: 100%;
+  margin-inline: auto;
+  background-color: #1095ed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#search-input {
+  width: 50%;
+  height: 2em;
+  font: 12px sans-serif;
+
+  margin-inline: auto;
+}
+
+input {
+  padding: 0.5em 0.75em
+}
+
+#search-count {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font: 12px sans-serif;
+  color: #f0f9ff;
+  font-weight: bold;
 }
